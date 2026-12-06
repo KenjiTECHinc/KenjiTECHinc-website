@@ -1,0 +1,20 @@
+# Achita Chitraphan
+
+> Personal website of Achita Chitraphan (Kenji). It introduces Kenji, lists projects, and publishes occasional writing. Visitors can also talk to an on-site agent.
+
+Base URL: https://www.achita-c.com/
+
+Kenji also goes by Achita C. This site is a personal portfolio and playground, not product documentation. It does not publish llms-full.txt. The pages below are short enough to fetch individually.
+
+## Pages
+
+- [Home](index.md): Who Kenji is and how to connect
+- [Projects](projects.md): Projects grouped by year, with short descriptions and repository links
+- [Blogs](blogs.md): Index of posts
+- [Getting Certified with GitHub Education](blog/github-education.md): In this first post, I am covering my journey of getting certified in two GitHub certification programs and exploring the many student benefits from GitHub Education.
+- [Agent](agent.md): On-site chat for questions about Kenji and this site
+
+## Connect
+
+- [LinkedIn](https://www.linkedin.com/in/achita-chitraphan): Connect on LinkedIn
+- [GitHub](https://github.com/KenjiTECHinc): Follow on GitHub

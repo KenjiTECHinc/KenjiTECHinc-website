@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "node scripts/generate-llm-text.mjs && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -15,6 +15,7 @@
     "@mdx-js/rollup": "^3.1.1",
     "@supabase/supabase-js": "^2.103.3",
     "@tailwindcss/vite": "^4.1.18",
+    "@vercel/analytics": "^2.0.1",
     "@vercel/functions": "^3.4.3",
     "lucide-react": "^0.577.0",
     "react": "^19.2.0",
