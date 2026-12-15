@@ -33,6 +33,8 @@ Set these in Vercel (Project Settings → Environment Variables), and also in a 
 | `GITHUB_TOKEN` | Recommended | Classic PAT, `public_repo` scope only. Without it you're capped at 60 GitHub API requests/hr; with it, 5000/hr. |
 | `GEMINI_MODEL` | No | Defaults to `gemini-flash-latest` (Google's alias that always points to the current Flash model, so you don't have to chase version strings). |
 
+`npm run dev` still will not serve `/api/chat`. Use `npx vercel dev` when you need the handler locally.
+
 ## 4. Fill in your project data
 
 Edit `api/_lib/projects.json` — add an entry per project you want the bot to talk about, each with a 1–3 sentence `summary` and its `githubRepo` if you want live stats available for it. `projects.ts` imports that file statically, so the catalog is bundled at build time. Keep summaries short; they get sent to Gemini on every request that needs the routing decision, so bloating this file costs you tokens on every call. This file is separate from `src/data/projects.json`, which feeds the portfolio page.

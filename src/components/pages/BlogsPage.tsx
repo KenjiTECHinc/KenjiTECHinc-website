@@ -34,7 +34,7 @@ export function BlogsPage() {
 
                 <section className="py-10">
                     <h3 className="text-center">The Great&apos;s Blogs 📝</h3>
-
+                    <p className="mb-8 text-center">No AI-slop blogs zone, all content are from my genuine interests, thoughts and experiences.</p>
                     <BlogGrid blogs={blogs} />
                 </section>
             </main>

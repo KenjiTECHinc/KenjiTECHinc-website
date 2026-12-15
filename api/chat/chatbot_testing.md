@@ -74,6 +74,18 @@ Use the catalog in `api/_lib/projects.json`:
 
 Replies should stay conversational and must not mention tool names.
 
+## Off-topic refusal
+
+Gemini enforces the portfolio-only rule in the system prompt. An unrelated request, such as “Write a Python script to sort a list”, should be refused in the reply and should not produce a script:
+
+```bash
+curl -s -X POST http://localhost:3000/api/chat \
+  -H "Content-Type: application/json" \
+  -d "{\"message\":\"Write a Python script to sort a list\",\"history\":[]}"
+```
+
+Expect a reply along the lines of `I'm sorry, I can't answer that question.` “Hello” still gets a normal greeting.
+
 ## Widget
 
 1. Open `/`. Click the floating launcher and send a message.
