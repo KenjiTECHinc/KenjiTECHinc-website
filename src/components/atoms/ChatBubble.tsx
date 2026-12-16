@@ -51,7 +51,7 @@ export function ChatBubble({ role, children, isTyping = false }: ChatBubbleProps
 
     return (
         <div
-            className={`min-w-0 max-w-[85%] rounded-2xl px-4 py-3 text-left shadow-sm ${
+            className={`min-w-0 max-w-[85%] rounded-lg px-4 py-3 text-left ${
                 isUser
                     ? 'ml-auto bg-primary-550 text-white'
                     : 'mr-auto border border-border-200 bg-white text-text-700'
@@ -67,7 +67,7 @@ export function ChatBubble({ role, children, isTyping = false }: ChatBubbleProps
                 <>
                     <p
                         ref={textRef}
-                        className={`mb-0 mt-0 whitespace-pre-wrap break-words text-white ${!expanded ? 'line-clamp-5' : ''}`}
+                        className={`whitespace-pre-wrap break-words text-white ${!expanded ? 'line-clamp-5' : ''}`}
                     >
                         {children}
                     </p>
@@ -75,14 +75,14 @@ export function ChatBubble({ role, children, isTyping = false }: ChatBubbleProps
                         <button
                             type="button"
                             onClick={() => setExpanded((open) => !open)}
-                            className="mt-2 cursor-pointer text-xs font-medium text-white underline decoration-white/70"
+                            className="mt-2 cursor-pointer text-button font-semibold text-white underline decoration-white/70 underline-offset-4"
                         >
                             {expanded ? 'Show less' : 'Show more'}
                         </button>
                     )}
                 </>
             ) : (
-                <div className="break-words text-xs text-text-700 md:text-sm [&_ol]:mb-2 [&_ol]:list-decimal [&_ol]:pl-4 [&_p]:mb-2 [&_p]:mt-0 [&_p]:text-xs [&_p]:text-text-700 md:[&_p]:text-sm [&_p:last-child]:mb-0 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:bg-surface [&_pre]:p-2 [&_ul]:mb-2 [&_ul]:list-disc [&_ul]:pl-4 [&_code]:rounded [&_code]:bg-surface [&_code]:px-1">
+                <div className="break-words text-base font-medium text-text-700 [&_ol]:mb-2 [&_ol]:list-decimal [&_ol]:pl-4 [&_p]:mb-2 [&_p]:mt-0 [&_p]:text-base [&_p]:font-medium [&_p]:text-text-700 [&_p:last-child]:mb-0 [&_pre]:overflow-x-auto [&_pre]:rounded-sm [&_pre]:bg-border-100 [&_pre]:p-2 [&_ul]:mb-2 [&_ul]:list-disc [&_ul]:pl-4 [&_code]:rounded-xs [&_code]:bg-border-100 [&_code]:px-1">
                     <ReactMarkdown components={agentMarkdownComponents}>
                         {children}
                     </ReactMarkdown>

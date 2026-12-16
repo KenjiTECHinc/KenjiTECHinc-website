@@ -8,24 +8,26 @@ export function ProjectsPage() {
     useScrollToTop();
 
     return (
-        <div className="min-h-screen flex flex-col">
+        <div className="flex min-h-screen flex-col bg-white">
             <main className="grow">
-                <section className="flex flex-col items-center py-16 px-6 sm:px-4 lg:px-6 bg-surface/50">
-                    <div className="w-full max-w-7xl">
+                <section className="flex flex-col items-center px-6 py-12 md:py-section">
+                    <div className="w-full max-w-[1088px]">
                         <InternalLinkButton to="/" variant="outline" label="Return to Home">
                             ← Return to Home
                         </InternalLinkButton>
 
-                        <h3 className="mt-8 text-center">
+                        <h3 className="mt-16 text-center">
                             Projects 🏗️
                         </h3>
 
                         {projectsData.length === 0 ? (
-                            <p className="mt-4 text-center text-gray-600">
+                            <p className="mt-6 text-center">
                                 No projects to display at the moment. Please check back later!
                             </p>
                         ) : (
-                            <ProjectsGrid groupedProjects={projectsData} />
+                            <div className="mt-4">
+                                <ProjectsGrid groupedProjects={projectsData} />
+                            </div>
                         )}
                     </div>
                 </section>

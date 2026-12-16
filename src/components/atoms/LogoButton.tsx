@@ -1,13 +1,14 @@
-// src/components/atoms/LogoButton.tsx
 import type { ReactNode } from 'react';
 import { SiGmail } from 'react-icons/si';
 import { FaLinkedin, FaGithub, FaGlobe } from 'react-icons/fa6';
 
+const lip = 'active:translate-y-1 active:shadow-none';
+
 const colorVariants = {
-    Linkedin: 'bg-sky-650 hover:bg-sky-800 text-white',
-    Github: 'bg-zinc-800 hover:bg-zinc-900 text-white',
-    Gmail: 'bg-red-650 hover:bg-red-700 text-white',
-    Default: 'bg-primary-550 hover:bg-primary-600 text-white'
+    Linkedin: `bg-sky-650 text-white shadow-[0_4px_0_0_var(--color-sky-800)] hover:bg-sky-800 ${lip}`,
+    Github: `bg-zinc-800 text-white shadow-[0_4px_0_0_var(--color-zinc-900)] hover:bg-zinc-900 ${lip}`,
+    Gmail: `bg-red-650 text-white shadow-[0_4px_0_0_var(--color-red-700)] hover:bg-red-700 ${lip}`,
+    Default: `bg-primary-550 text-white shadow-[0_4px_0_0_var(--color-primary-700)] hover:bg-primary-600 ${lip}`
 } as const;
 
 type LogoName = keyof typeof colorVariants;
@@ -16,7 +17,7 @@ const iconMap = {
     Linkedin: FaLinkedin,
     Github: FaGithub,
     Gmail: SiGmail,
-    Default: FaGlobe // fallback icon
+    Default: FaGlobe
 } satisfies Record<LogoName, unknown>;
 
 interface LogoButtonProps {
@@ -36,12 +37,12 @@ export function LogoButton({ href, name, children }: LogoButtonProps) {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-block px-4 py-2 m-1 items-center ${activeColorClasses} font-medium text-xs md:text-sm text-center rounded-lg shadow-sm transition-all duration-200 ease-in-out hover:scale-105 cursor-pointer ${href === '' ? 'pointer-events-none opacity-50' : 'opacity-100'}`}
+            className={`control control-lg ${activeColorClasses} ${href === '' ? 'pointer-events-none opacity-50' : ''}`}
         >
-            <div className="flex items-center justify-center" aria-label={name}>
-                <IconComponent aria-hidden="true" className="h-5 w-5 mr-3" />
+            <span className="flex items-center justify-center" aria-label={name}>
+                <IconComponent aria-hidden="true" className="mr-2 h-5 w-5" />
                 {children}
-            </div>
+            </span>
         </a>
     );
 }

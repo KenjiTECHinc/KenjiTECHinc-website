@@ -49,11 +49,11 @@ export function ChatComposer({ disabled = false, prefill, onSend }: ChatComposer
                     rows={2}
                     placeholder="Ask about a project..."
                     aria-label="Chat message"
-                    className="min-w-0 w-full grow resize-none rounded-lg border border-border-200 bg-white px-3 py-2 font-sans text-xs text-text-700 outline-none focus:border-primary-550 md:text-sm"
+                    className="min-w-0 w-full grow resize-none rounded-sm border border-border-200 bg-white px-2 py-[7px] font-sans text-base font-medium text-text-900 outline-none placeholder:text-text-500 focus:border-primary-550"
                 />
                 <ChatSendButton disabled={!canSend} />
             </div>
-            <p className={`mb-0 mt-2 text-right ${remaining < 80 ? 'text-error-600' : 'text-text-400'}`}>
+            <p className={`mt-2 text-right text-caption ${remaining < 80 ? 'text-error-600' : 'text-text-500'}`}>
                 {remaining} characters left
             </p>
         </form>

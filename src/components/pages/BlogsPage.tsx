@@ -26,16 +26,18 @@ export function BlogsPage() {
     }, [location.key, navigationType]);
 
     return (
-        <div className="min-h-screen bg-surface">
-            <main className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="flex min-h-screen flex-col bg-white">
+            <main className="mx-auto w-full max-w-[1088px] flex-1 px-6 py-12 md:py-section">
                 <InternalLinkButton to="/" variant="outline" label="Return to Home">
                     ← Return to Home
                 </InternalLinkButton>
 
-                <section className="py-10">
+                <section className="mt-16">
                     <h3 className="text-center">The Great&apos;s Blogs 📝</h3>
-                    <p className="mb-8 text-center">No AI-slop blogs zone, all content are from my genuine interests, thoughts and experiences.</p>
-                    <BlogGrid blogs={blogs} />
+                    <p className="lead mx-auto mt-4 max-w-[65ch] text-center">No AI-slop blogs zone, all content are from my genuine interests, thoughts and experiences.</p>
+                    <div className="mt-12">
+                        <BlogGrid blogs={blogs} />
+                    </div>
                 </section>
             </main>
             <Footer />

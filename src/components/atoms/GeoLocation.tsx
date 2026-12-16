@@ -30,7 +30,7 @@ export function GeoLocation() {
     }
 
     return (
-        <div className="inline-flex items-center px-3 py-1 mt-4 rounded-full bg-primary-50 text-primary-600 text-sm font-medium animate-fade-in">
+        <div className="mt-4 inline-flex h-[26px] items-center rounded-xs bg-primary-100 px-2 text-[12px] font-medium tracking-[0.02em] text-primary-650">
             Hi user from {location.city}, {location.country}! 🌍
         </div>
     );

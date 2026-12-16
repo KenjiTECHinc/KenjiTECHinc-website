@@ -9,8 +9,8 @@ export function AgentPage() {
     const { messages, suggestions, isPending, error, send } = useChatContext();
 
     return (
-        <div className="flex h-dvh flex-col overflow-hidden bg-surface">
-            <main className="mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
+        <div className="flex h-dvh flex-col overflow-hidden bg-white">
+            <main className="mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col px-6 py-4">
                 <div className="w-full shrink-0">
                     <InternalLinkButton to="/" variant="outline" label="Return to Home">
                         ← Return to Home

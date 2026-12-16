@@ -1,20 +1,16 @@
-// src/components/molecules/Footer.tsx
-
 export function Footer() {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="py-8 w-full bg-primary-550 mt-auto">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center">
-
-                <p className="text-xs text-white md:text-sm">
+        <footer className="mt-auto w-full bg-primary-550 py-12 md:py-16">
+            <div className="mx-auto flex w-full max-w-[1088px] flex-col items-center px-6">
+                <p className="text-caption text-white">
                     © {currentYear} Kenji. All rights reserved.
                 </p>
 
-                <p className="text-xs text-white mt-2">
+                <p className="mt-2 text-caption text-white">
                     Designed and built with love 🥰.
                 </p>
-
             </div>
         </footer>
     );

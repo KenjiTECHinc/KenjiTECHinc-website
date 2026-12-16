@@ -11,7 +11,7 @@ export function ButtonCollection({ buttons }: ButtonCollectionProps) {
     const buttonsFlat = buttons.flat();
 
     return (
-        <div className="flex flex-wrap justify-center gap-4 mt-2 mb-2">
+        <div className="mt-4 flex flex-wrap justify-center gap-3">
             {buttonsFlat.map((button, index) => (
                 <LogoButton
                     key={index}

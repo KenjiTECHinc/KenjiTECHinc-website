@@ -1,4 +1,3 @@
-// src/components/molecules/ProjectCard.tsx
 import { Badge } from '../atoms/Badge';
 import { ExternalButton } from '../atoms/ExternalButton';
 
@@ -13,19 +12,16 @@ interface ProjectCardProps {
 
 export function ProjectCard({ title, description, techStack, repoLink }: ProjectCardProps) {
     return (
-        <div className="bg-surface px-6 py-4 rounded-2xl shadow-sm border border-border-200 flex flex-col h-full min-h-64 hover:shadow-md transition-shadow">
-            {/* Title & Description */}
+        <div className="flex h-full min-h-64 flex-col rounded-md border border-border-200 bg-white px-8 py-6">
             <h6>{title}</h6>
-            <p className="mb-4 grow line-clamp-3">{description}</p>
+            <p className="mt-2 grow">{description}</p>
 
-            {/* Tech Stack Tags */}
-            <div className="flex flex-wrap gap-2 mb-6">
+            <div className="mt-6 mb-6 flex flex-wrap gap-2">
                 {techStack.sort().map((tech, index) => (
                     <Badge key={index} text={tech} />
                 ))}
             </div>
 
-            {/* Action */}
             <div className="mt-auto">
                 <ExternalButton href={repoLink}>
                     Go to Project

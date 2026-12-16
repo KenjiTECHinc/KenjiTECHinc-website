@@ -44,7 +44,7 @@ export function ChatPanel({
     };
 
     return (
-        <div className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-border-200 bg-white shadow-lg">
+        <div className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-border-200 bg-white shadow-[0_10px_40px_-12px_rgba(33,37,48,0.22)]">
             <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
             <div
                 ref={transcriptRef}

@@ -16,7 +16,7 @@ export function ChatLauncherButton({ isOpen, onDark = false, onClick }: ChatLaun
             type="button"
             onClick={onClick}
             aria-label={isOpen ? 'Close chat' : 'Open chat'}
-            className={`flex h-14 w-14 cursor-pointer items-center justify-center rounded-full shadow-lg transition-all hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${colorClasses}`}
+            className={`flex h-16 w-16 cursor-pointer items-center justify-center rounded-full shadow-[0_10px_24px_-8px_rgba(33,37,48,0.35)] ${colorClasses}`}
         >
             {isOpen ? (
                 <X aria-hidden="true" className="h-6 w-6" />

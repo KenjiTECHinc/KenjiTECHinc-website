@@ -19,7 +19,7 @@ export function ChatWidget() {
     return (
         <>
             {isOpen && (
-                <div className="fixed right-5 bottom-24 z-40 flex h-[32rem] w-[min(24rem,calc(100vw-2.5rem))] min-w-0 flex-col overflow-hidden bg-white">
+                <div className="fixed right-5 bottom-24 z-40 flex h-[32rem] w-[min(24rem,calc(100vw-2.5rem))] min-w-0 flex-col overflow-hidden rounded-lg bg-white">
                     <ChatPanel
                         messages={messages}
                         suggestions={suggestions}

@@ -12,7 +12,7 @@ interface BlogCardProps {
 
 export function BlogCard({ blog, onPreview, onRead }: BlogCardProps) {
     return (
-        <article className="group relative flex min-h-[28rem] flex-col overflow-hidden rounded-2xl border border-border-200 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-md">
+        <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-border-200 bg-white">
             <BlogCover
                 coverImage={blog.coverImage}
                 coverAlt={blog.coverAlt}
@@ -21,7 +21,7 @@ export function BlogCard({ blog, onPreview, onRead }: BlogCardProps) {
 
             <div className="flex grow flex-col px-6 py-5">
                 <h5>{blog.title}</h5>
-                <p className="grow text-text-500">{blog.subtitle}</p>
+                <p className="mt-2 grow">{blog.subtitle}</p>
 
                 <BlogMeta
                     publishedAt={blog.publishedAt}
@@ -34,10 +34,10 @@ export function BlogCard({ blog, onPreview, onRead }: BlogCardProps) {
                 type="button"
                 aria-label={`Preview ${blog.title}`}
                 onClick={() => onPreview(blog)}
-                className="absolute inset-0 z-10 cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+                className="absolute inset-0 z-10 cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
             />
 
-            <div className="relative z-20 px-5 pb-5">
+            <div className="relative z-20 px-6 pb-6">
                 <InternalLinkButton
                     to={blog.route}
                     state={BLOG_NAVIGATION_STATE}

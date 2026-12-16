@@ -57,58 +57,227 @@
   /* font family */
   --font-sans: "Plus Jakarta Sans", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
+
+  /* radius: badges, compact controls, cards, large controls */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 15px;
+  --radius-xl: 15px;
+  --radius-2xl: 15px;
+  --radius-3xl: 15px;
+  --radius-4xl: 15px;
+
+  /* page rhythm */
+  --spacing-section: 8rem;
+
+  --text-caption: 14.5px;
+  --text-caption--line-height: 1.5;
+  --text-button: 15.5px;
+  --text-button--line-height: 1.35;
+  --text-button-lg: 18.5px;
+  --text-button-lg--line-height: 1.4;
 }
 
 /* Base styles */
 @layer base {
-
-  /* Usually for Title */
-  h1 {
-    @apply font-mono text-text-900 text-4xl font-extrabold mb-6 mt-2.5 md:text-6xl;
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--color-text-500);
+    caret-color: var(--color-primary-550);
+    background-color: var(--color-white);
   }
 
-  /* Usually for Subtitle */
-  h2 {
-    @apply font-mono text-text-700 text-xl font-medium mb-3 mt-1 md:text-3xl;
+  ::selection {
+    background-color: var(--color-primary-100);
+    color: var(--color-text-900);
   }
 
-  /* Usually for section headers */
-  h3 {
-    @apply font-mono text-text-700 text-3xl font-bold mb-4 mt-1.5 md:text-5xl;
+  :focus-visible {
+    outline: 2px solid var(--color-primary-600);
+    outline-offset: 2px;
   }
 
-  /* Usually for sub-section headers */
-  h4 {
-    @apply font-mono text-text-600 text-2xl font-bold mb-2 mt-1 md:text-3xl;
-  }
-
-  /* Usually for non-section headers, but still important titles */
-  h5 {
-    @apply font-mono text-text-600 text-xl font-semibold mb-2 mt-1 md:text-2xl;
-  }
-
-  /* Title of a paragraph or a card */
-  h6 {
-    @apply font-mono text-text-600 text-lg font-bold mb-2 mt-1 md:text-xl;
-  }
-
-  /* regular text */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
   p {
-    @apply font-sans text-text-600 text-xs mb-1.5 mt-1 md:text-sm 2xl:text-base;
+    margin: 0;
   }
 
-  /* Divider */
+  h1,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--color-text-900);
+    text-wrap: balance;
+  }
+
+  /* Display */
+  h1 {
+    font-size: 2.125rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  /* Lead */
+  h2,
+  .lead {
+    font-family: var(--font-sans);
+    font-size: 20.5px;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0;
+    color: var(--color-text-600);
+    text-wrap: pretty;
+  }
+
+  /* Section heading */
+  h3 {
+    font-size: 1.875rem;
+    line-height: 1.28;
+    letter-spacing: -0.005em;
+  }
+
+  /* Group heading */
+  h4 {
+    font-size: 1.625rem;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+  }
+
+  /* Card title */
+  h5,
+  h6 {
+    font-size: 22px;
+    line-height: 1.28;
+    letter-spacing: 0;
+  }
+
+  .kicker {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    color: var(--color-primary-600);
+  }
+
+  p {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--color-text-500);
+  }
+
   hr {
-    @apply border-gray-200 my-6;
+    border: 0;
+    border-top: 1px solid var(--color-border-200);
+    margin: 0;
   }
 
-  /* Time */
   time {
-    @apply font-sans text-text-600 text-xs mb-1.5 mt-1 md:text-sm 2xl:text-base;
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--color-text-500);
+  }
+
+  @media (min-width: 768px) {
+    h1 {
+      font-size: 55px;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 38px;
+    }
+
+    h4 {
+      font-size: 31px;
+      letter-spacing: -0.02em;
+    }
   }
 }
 
-@layer components {}
+@layer components {
+  .control {
+    display: inline-flex;
+    height: 39px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    padding-inline: 14px;
+    font-family: var(--font-sans);
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  }
+
+  .control-lg {
+    height: 64px;
+    border-radius: var(--radius-lg);
+    padding-inline: 16px;
+    font-size: 18.5px;
+    line-height: 1.4;
+  }
+
+  .control-tab {
+    border-radius: var(--radius-lg);
+  }
+
+  .control-primary {
+    background-color: var(--color-primary-550);
+    color: var(--color-white);
+  }
+
+  .control-primary:hover {
+    background-color: var(--color-primary-600);
+  }
+
+  .control-secondary {
+    background-color: var(--color-border-100);
+    color: var(--color-text-900);
+  }
+
+  .control-secondary:hover {
+    background-color: var(--color-border-200);
+  }
+
+  .control-selected {
+    background-color: var(--color-primary-100);
+    color: var(--color-primary-700);
+  }
+
+  .control-lip {
+    box-shadow: 0 4px 0 0 var(--color-primary-700);
+  }
+
+  .control-lip:active {
+    transform: translateY(4px);
+    box-shadow: none;
+  }
+
+  .control:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
 
 @layer utilities {
   @keyframes highTechPulse {
@@ -127,5 +296,52 @@
 
   .animate-high-tech-pulse {
     animation: highTechPulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+/* Beat the typography plugin so article headings stay on the site scale. */
+.prose :where(h1) {
+  font-size: 2.125rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.prose :where(h2) {
+  font-family: var(--font-sans);
+  font-size: 20.5px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: var(--color-text-600);
+}
+
+.prose :where(h3) {
+  font-size: 1.875rem;
+  line-height: 1.28;
+}
+
+.prose :where(h4) {
+  font-size: 1.625rem;
+  line-height: 1.28;
+}
+
+.prose :where(h5),
+.prose :where(h6) {
+  font-size: 22px;
+  line-height: 1.28;
+}
+
+@media (min-width: 768px) {
+  .prose :where(h1) {
+    font-size: 55px;
+    letter-spacing: -0.01em;
+  }
+
+  .prose :where(h3) {
+    font-size: 38px;
+  }
+
+  .prose :where(h4) {
+    font-size: 31px;
   }
 }

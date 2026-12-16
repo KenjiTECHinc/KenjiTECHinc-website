@@ -6,7 +6,7 @@ interface BlogMetaProps {
     className?: string;
 }
 
-const metadataTextClasses = 'mb-1.5 mt-1 font-sans text-xs text-text-600 md:text-sm 2xl:text-base';
+const metadataTextClasses = 'font-sans text-caption font-medium text-text-500';
 
 export function BlogMeta({
     publishedAt,

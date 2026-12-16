@@ -76,7 +76,7 @@ export function BlogPreviewModal({
             onMouseDown={(event) => {
                 if (event.target === event.currentTarget) onClose();
             }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
         >
             <section
                 ref={dialogRef}
@@ -84,21 +84,21 @@ export function BlogPreviewModal({
                 aria-modal="true"
                 aria-labelledby={titleId}
                 aria-describedby={descriptionId}
-                className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-border-200 bg-white p-6 shadow-xl md:p-10"
+                className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-md border border-border-200 bg-white p-6 shadow-[0_14px_40px_-12px_rgba(33,37,48,0.28)] md:p-8"
             >
                 <button
                     ref={closeButtonRef}
                     type="button"
                     onClick={onClose}
                     aria-label="Close blog preview"
-                    className="absolute right-4 top-4 cursor-pointer rounded-full p-2 text-text-500 transition-colors hover:bg-border-100 hover:text-text-900 focus-visible:outline-2 focus-visible:outline-primary-600"
+                    className="absolute right-4 top-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-sm text-text-700 hover:bg-border-100 hover:text-text-900"
                 >
                     <X aria-hidden="true" className="h-5 w-5" />
                 </button>
 
                 <div className="pr-10">
                     <h4 id={titleId}>{blog.title}</h4>
-                    <p className="font-mono font-medium text-text-500">{blog.subtitle}</p>
+                    <p className="lead mt-2">{blog.subtitle}</p>
                 </div>
 
                 <BlogMeta
@@ -107,16 +107,16 @@ export function BlogPreviewModal({
                     className="my-6"
                 />
 
-                <div className="rounded-xl border border-border-100 bg-surface p-5">
+                <div className="rounded-md bg-border-100 p-4">
                     <h5>TL;DR</h5>
-                    <p id={descriptionId}>{blog.tldr}</p>
+                    <p id={descriptionId} className="mt-2">{blog.tldr}</p>
                 </div>
 
-                <div className="mt-6 flex flex-wrap justify-end gap-2">
+                <div className="mt-6 flex flex-wrap justify-end gap-3">
                     <button
                         type="button"
                         onClick={onClose}
-                        className="m-1 cursor-pointer rounded-lg border-2 border-primary-550 bg-transparent px-6 py-2 text-xs font-medium text-primary-550 shadow-sm transition-all hover:bg-primary-100 md:text-sm"
+                        className="control control-secondary"
                     >
                         Close
                     </button>

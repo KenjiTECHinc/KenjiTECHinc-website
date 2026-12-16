@@ -14,7 +14,7 @@ const customMdxComponents: MDXComponents = {
             {...props}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs md:text-sm 2xl:text-base text-text-600 underline underline-offset-2 hover:text-text-900 transition-colors"
+            className="font-medium text-primary-600 underline decoration-primary-300 underline-offset-4 hover:text-primary-800"
         >
             {props.children}
         </a>
@@ -24,14 +24,13 @@ const customMdxComponents: MDXComponents = {
         <ul className="list-none pl-4 space-y-2 my-4
                 [&>li]:relative [&>li]:pl-8 
                 [&>li::before]:content-['🚀'] [&>li::before]:absolute [&>li::before]:left-0 [&>li::before]:top-0 
-                text-text-600 text-xs md:text-sm 2xl:text-base">
+                text-base font-medium text-text-500">
             {props.children}
         </ul>
     ),
     ol: (props) => (
         <ol className="list-decimal list-inside pl-4 space-y-2 my-4 
-                text-text-600 marker:text-text-600 marker:font-bold 
-                text-xs md:text-sm 2xl:text-base">
+                text-base font-medium text-text-500 marker:font-semibold marker:text-text-600">
             {props.children}
         </ol>
     ),
@@ -57,21 +56,23 @@ export function BlogPostPage() {
 
     if (!blog) {
         return (
-            <div className="flex min-h-screen flex-col bg-surface">
-                <main className="flex grow items-center justify-center px-4 py-16">
-                    <section className="w-full max-w-xl rounded-2xl border border-border-200 bg-white p-8 text-center shadow-sm">
+            <div className="flex min-h-screen flex-col bg-white">
+                <main className="flex grow items-center justify-center px-6 py-12 md:py-section">
+                    <section className="w-full max-w-[802px] rounded-md border border-border-200 bg-white px-6 py-8 text-center md:px-8">
                         <h3>Blog Not Found</h3>
-                        <p className="mb-6">
+                        <p className="mt-4">
                             This blog post does not exist or may have moved.
                         </p>
-                        <InternalLinkButton
-                            to="/blogs"
-                            variant="outline"
-                            onClick={handleBackToBlogs}
-                            label="Return to Blogs"
-                        >
-                            ← Return to Blogs
-                        </InternalLinkButton>
+                        <div className="mt-6">
+                            <InternalLinkButton
+                                to="/blogs"
+                                variant="outline"
+                                onClick={handleBackToBlogs}
+                                label="Return to Blogs"
+                            >
+                                ← Return to Blogs
+                            </InternalLinkButton>
+                        </div>
                     </section>
                 </main>
                 <Footer />
@@ -82,9 +83,9 @@ export function BlogPostPage() {
     const { Content } = blog;
 
     return (
-        <div className="min-h-screen bg-surface py-16 px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+        <div className="flex min-h-screen flex-col items-center bg-white px-6 py-12 md:py-section">
 
-            <div className="w-full max-w-3xl mb-8">
+            <div className="mb-12 w-full max-w-[802px]">
                 <InternalLinkButton
                     to="/blogs"
                     variant="outline"
@@ -96,7 +97,7 @@ export function BlogPostPage() {
             </div>
 
             {/* Tailwind's 'prose' class still styles all the standard Markdown elements perfectly */}
-            <article className="prose prose-lg prose-slate max-w-3xl w-full bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-border-200">
+            <article className="prose w-full max-w-[802px] rounded-md border border-border-200 bg-white px-6 py-6 font-sans md:px-8 md:py-8 prose-headings:font-mono prose-headings:font-semibold prose-headings:text-text-900 prose-p:text-base prose-p:font-medium prose-p:text-text-500 prose-a:text-primary-600">
 
                 {/* Render the MDX just like any other React component */}
                 <Content components={customMdxComponents} />

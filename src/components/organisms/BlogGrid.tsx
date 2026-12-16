@@ -38,16 +38,16 @@ export function BlogGrid({ blogs }: BlogGridProps) {
 
     return (
         <>
-            <div className="mb-12 flex flex-wrap justify-center gap-4">
+            <div className="mb-12 flex flex-wrap justify-center gap-3">
                 {['All', ...years].map((year) => (
                     <button
                         key={year}
                         type="button"
                         onClick={() => setActiveYear(year)}
-                        className={`cursor-pointer rounded-full px-4 py-2 text-xs font-medium transition-all duration-100 ease-in-out md:text-sm ${
+                        className={`control control-tab ${
                             activeYear === year
-                                ? 'scale-105 bg-primary-550 text-white shadow-md'
-                                : 'border border-border-200 bg-white text-text-700 hover:scale-105 hover:bg-border-100 hover:text-text-900'
+                                ? 'control-selected'
+                                : 'bg-border-100 text-text-700 hover:bg-border-200 hover:text-text-900'
                         }`}
                     >
                         {year}
@@ -55,7 +55,7 @@ export function BlogGrid({ blogs }: BlogGridProps) {
                 ))}
             </div>
 
-            <div className="space-y-16">
+            <div className="space-y-section">
                 {visibleYears.map((year) => {
                     const blogsForYear = sortedBlogs.filter(
                         (blog) => blog.publishedAt.startsWith(year),
@@ -68,7 +68,7 @@ export function BlogGrid({ blogs }: BlogGridProps) {
                                 <div className="h-px grow bg-border-200" />
                             </div>
 
-                            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3">
+                            <div className="grid grid-cols-1 gap-12 md:grid-cols-2 xl:grid-cols-3">
                                 {blogsForYear.map((blog) => (
                                     <BlogCard
                                         key={blog.slug}

@@ -8,12 +8,12 @@ interface BlogCoverProps {
 
 export function BlogCover({ coverImage, coverAlt, title }: BlogCoverProps) {
     return (
-        <div className="h-52 w-full overflow-hidden bg-primary-100">
+        <div className="h-52 w-full overflow-hidden rounded-t-md bg-primary-100">
             {coverImage ? (
                 <img
                     src={coverImage}
                     alt={coverAlt}
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="h-full w-full object-cover"
                 />
             ) : (
                 <div
@@ -26,7 +26,7 @@ export function BlogCover({ coverImage, coverAlt, title }: BlogCoverProps) {
                         className="h-12 w-12 text-primary-600"
                         strokeWidth={1.5}
                     />
-                    <span className="font-mono text-sm font-semibold text-text-700">
+                    <span className="font-mono text-caption font-semibold text-text-700">
                         The Great&apos;s Blogs
                     </span>
                 </div>
